@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Catcher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>⭐ Star Catcher</h1>
+      <p class="sub">Лови звёзды за 30 секунд. Чем быстрее, тем больше очков!</p>
+    </header>
+
+    <section class="hud">
+      <div>Очки: <b id="score">0</b></div>
+      <div>Время: <b id="time">30</b></div>
+      <div>Рекорд: <b id="best">0</b></div>
+    </section>
+
+    <div id="field" class="field">
+      <button id="start" class="btn">Играть</button>
+    </div>
+
+    <section class="promo">
+      <h2>Промокод</h2>
+      <form id="promo-form">
+        <input id="promo-input" placeholder="Введите промокод" autocomplete="off">
+        <button class="btn small" type="submit">Активировать</button>
+      </form>
+      <p id="promo-msg"></p>
+      <img id="promo-img" alt="" hidden>
+    </section>
+
+    <footer>Сделано для теста</footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

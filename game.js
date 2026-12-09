@@ -51,7 +51,7 @@ $('promo-form').onsubmit = (e) => {
 };
 
 // ===== Portal SDK =====
-const BOT_ID = 0; // TODO: впишите числовой ID Telegram-бота
+const BOT_ID = 8755700749; // числовой ID Telegram-бота
 
 (async () => {
   if (!window.PortalSDK) { console.warn('Portal SDK не загрузился'); return; }

@@ -50,3 +50,19 @@ $('promo-form').onsubmit = (e) => {
   if (p) $('promo-img').src = p.img;
 };
 
+// ===== Portal SDK =====
+const BOT_ID = 0; // TODO: впишите числовой ID Telegram-бота
+
+(async () => {
+  if (!window.PortalSDK) { console.warn('Portal SDK не загрузился'); return; }
+  if (!BOT_ID) { console.warn('Portal SDK: не задан BOT_ID в game.js'); return; }
+  try {
+    await window.PortalSDK.initialize(BOT_ID);
+    window.PortalSDK.initializeOverlay({ botId: BOT_ID });
+    window.PortalSDK.gameReady();
+    console.log('Portal SDK OK');
+  } catch (err) {
+    console.error('Portal SDK ошибка:', err);
+  }
+})();
+

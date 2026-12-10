@@ -56,6 +56,19 @@ const BOT_ID = 8755700749; // числовой ID Telegram-бота
 (async () => {
   if (!window.PortalSDK) { console.warn('Portal SDK не загрузился'); return; }
   if (!BOT_ID) { console.warn('Portal SDK: не задан BOT_ID в game.js'); return; }
+
+  // Промокод от Portal: просто показываем, что он пришёл
+  try {
+    const promoCode = await window.PortalSDK.getPromoCode();
+    console.log('Portal промокод:', promoCode);
+    if (promoCode) {
+      $('promo-input').value = promoCode;
+      $('promo-msg').textContent = 'Получен промокод от Portal: ' + promoCode;
+    }
+  } catch (err) {
+    console.error('Portal промокод ошибка:', err);
+  }
+
   try {
     await window.PortalSDK.initialize(BOT_ID);
     window.PortalSDK.initializeOverlay({ botId: BOT_ID });

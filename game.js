@@ -53,6 +53,9 @@ $('promo-form').onsubmit = (e) => {
 // ===== Portal SDK =====
 const BOT_ID = 8755700749; // числовой ID Telegram-бота
 
+// Настройки оверлея Portal (startup configuration)
+window.startupConfig = { isFullscreen: false, overlayPosition: 'bottomRight' };
+
 (async () => {
   if (!window.PortalSDK) { console.warn('Portal SDK не загрузился'); return; }
   if (!BOT_ID) { console.warn('Portal SDK: не задан BOT_ID в game.js'); return; }
@@ -71,7 +74,12 @@ const BOT_ID = 8755700749; // числовой ID Telegram-бота
 
   try {
     await window.PortalSDK.initialize(BOT_ID);
-    window.PortalSDK.initializeOverlay({ botId: BOT_ID });
+    await window.PortalSDK.initializeOverlay({ botId: BOT_ID });
+    const authMode = window.PortalSDK.getAuthState();
+    console.log('Portal режим входа:', authMode);
+    if (authMode === 'guest') {
+      console.warn('Оверлей Portal не показывается: гость. Откройте игру через Telegram или войдите в Portal.');
+    }
     window.PortalSDK.gameReady();
     console.log('Portal SDK OK');
   } catch (err) {
